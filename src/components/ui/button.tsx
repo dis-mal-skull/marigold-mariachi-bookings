@@ -10,6 +10,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
+        gold: "rounded-full bg-gold-gradient text-primary-foreground font-semibold shadow-gold-glow hover:brightness-105 active:scale-[0.98] transition-all",
+        whatsapp:
+          "rounded-full bg-whatsapp text-whatsapp-foreground font-semibold shadow-nocturna hover:brightness-110 active:scale-[0.98] transition-all",
+        outlineGold:
+          "rounded-full border border-cempasuchil/45 bg-noche-surface/75 text-foreground backdrop-blur-sm hover:border-cempasuchil hover:bg-noche-elevated/90 transition-all",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
@@ -20,7 +25,7 @@ const buttonVariants = cva(
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
+        lg: "h-12 px-7 text-base",
         icon: "h-9 w-9",
       },
     },

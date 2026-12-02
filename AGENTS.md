@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Landing Page Architecture
+
+- Keep all mariachi catalog data, packages, FAQs, and WhatsApp booking URL formatting centralized in `src/lib/mariachi-data.ts` so UI sections stay thin and group details can be swapped in one place.
+- Keep semantic retro-Mexican palette tokens (midnight indigo, cempasúchil gold, rosa mexicano, WhatsApp green) in `src/styles.css` and button variants in `src/components/ui/button.tsx` instead of hardcoding colors in section components.

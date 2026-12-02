@@ -1,23 +1,83 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { NavbarHero } from "@/components/NavbarHero";
+import { PapelPicadoDivider } from "@/components/RetroOrnament";
+import { StoryAndOccasions } from "@/components/StoryAndOccasions";
+import { PackagesAndRepertoire } from "@/components/PackagesAndRepertoire";
+import { ReviewsFaqBooking } from "@/components/ReviewsFaqBooking";
+import { GROUP_INFO, PACKAGES } from "@/lib/mariachi-data";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: `${GROUP_INFO.name} · Serenatas y Shows de Mariachi en ${GROUP_INFO.city}` },
+      {
+        name: "description",
+        content: `Contrata a ${GROUP_INFO.name}, ${GROUP_INFO.tagline}. Serenatas, cumpleaños, quince años y shows en vivo con alma retro-mexicana y video incluido.`,
+      },
+      {
+        property: "og:title",
+        content: `${GROUP_INFO.name} · Serenatas y Shows de Mariachi`,
+      },
+      {
+        property: "og:description",
+        content:
+          "Más de 25 años llevando serenatas nocturnas, vestuario de gala y folclor mexicano. Reserva fácil por WhatsApp.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [selectedService, setSelectedService] = useState<string>(
+    PACKAGES[0]?.id ?? "Serenata en Manizales",
+  );
+  const [selectedOccasion, setSelectedOccasion] = useState<string>("");
+  const [activeCategory, setActiveCategory] = useState<string>("madre");
+  const [selectedSongs, setSelectedSongs] = useState<string[]>([]);
+
+  function handleSelectOccasion(occasionTitle: string, occasionId: string) {
+    setSelectedOccasion(occasionTitle);
+    const validCategories = ["madre", "amor", "cumpleanos", "quince", "padre", "show"];
+    if (validCategories.includes(occasionId)) {
+      setActiveCategory(occasionId);
+      document.getElementById("repertorio")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      document.getElementById("reservar")?.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  function handleSelectPackage(packageId: string) {
+    setSelectedService(packageId);
+    document.getElementById("reservar")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function handleToggleSong(songTitle: string) {
+    setSelectedSongs((prev) =>
+      prev.includes(songTitle) ? prev.filter((item) => item !== songTitle) : [...prev, songTitle],
+    );
+  }
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <main className="min-h-screen bg-background text-foreground">
+      <NavbarHero />
+      <PapelPicadoDivider />
+      <StoryAndOccasions onSelectOccasion={handleSelectOccasion} />
+      <PackagesAndRepertoire
+        activeCategory={activeCategory}
+        onCategoryChange={setActiveCategory}
+        selectedSongs={selectedSongs}
+        onToggleSong={handleToggleSong}
+        onSelectPackage={handleSelectPackage}
       />
-    </div>
+      <ReviewsFaqBooking
+        selectedService={selectedService}
+        selectedOccasion={selectedOccasion}
+        selectedSongs={selectedSongs}
+      />
+    </main>
   );
 }
