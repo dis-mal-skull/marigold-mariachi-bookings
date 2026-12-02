@@ -1,10 +1,4 @@
-# Marigold Mariachi Bookings
 
-Esta web de referencia: https://mariachimonterrey-landing.vercel.app/ y https://mariachimonterreymanizales.com/ para hacer una web, con la paleta y diseño. Pagina para contratar grupo de mariachis, genera el Landing Page, recuerda siempre usar algo retro-mexicano dia de los muertos, mariachis.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/de304435-8349-4ad3-9878-288d83206cc4).
 
